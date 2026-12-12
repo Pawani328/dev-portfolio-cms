@@ -1,6 +1,6 @@
 # Pawani Gamage’s engineering portfolio
 
-A career-fair portfolio for a final-year Computer Science and Engineering undergraduate at the University of Moratuwa. The homepage covers experience, featured projects, skills, education, and contact. The project directory includes five case studies with category filters. The site uses the Next.js App Router, TypeScript, Tailwind CSS, and Framer Motion.
+ The homepage covers experience, featured projects, skills, education, and contact. The project directory includes five case studies with category filters. The site uses the Next.js App Router, TypeScript, Tailwind CSS, and Framer Motion.
 
 ## Local setup
 
