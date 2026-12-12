@@ -1,21 +1,16 @@
 import type { NextConfig } from "next";
-
-const adminSecret = process.env.NEXT_PUBLIC_ADMIN_SECRET || "admin";
+import { adminPath } from "./src/lib/admin-path";
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
-
-  /** Rewrite secret admin path to the actual /admin route */
+  outputFileTracingIncludes: {
+    "/*": ["./data/*.json", "./public/**/*"],
+  },
   async rewrites() {
+    if (adminPath === "/admin") return [];
     return [
-      {
-        source: `/${adminSecret}`,
-        destination: "/admin",
-      },
-      {
-        source: `/${adminSecret}/:path*`,
-        destination: "/admin/:path*",
-      },
+      { source: adminPath, destination: "/admin" },
+      { source: `${adminPath}/:path*`, destination: "/admin/:path*" },
     ];
   },
 };

@@ -1,33 +1,184 @@
 {
   "categories": [
     {
-      "name": "Frontend",
+      "name": "Programming Languages",
       "skills": [
-        { "name": "React", "level": 95, "icon": "SiReact" },
-        { "name": "Next.js", "level": 90, "icon": "SiNextdotjs" },
-        { "name": "TypeScript", "level": 90, "icon": "SiTypescript" },
-        { "name": "Tailwind CSS", "level": 92, "icon": "SiTailwindcss" },
-        { "name": "HTML/CSS", "level": 95, "icon": "SiHtml5" }
+        {
+          "name": "Python",
+          "icon": "SiPython"
+        },
+        {
+          "name": "Java",
+          "icon": "FaJava"
+        },
+        {
+          "name": "JavaScript",
+          "icon": "SiJavascript"
+        },
+        {
+          "name": "TypeScript",
+          "icon": "SiTypescript"
+        }
       ]
     },
     {
-      "name": "Backend",
+      "name": "Frontend Development",
       "skills": [
-        { "name": "Node.js", "level": 88, "icon": "SiNodedotjs" },
-        { "name": "Python", "level": 80, "icon": "SiPython" },
-        { "name": "PostgreSQL", "level": 78, "icon": "SiPostgresql" },
-        { "name": "MongoDB", "level": 75, "icon": "SiMongodb" },
-        { "name": "REST APIs", "level": 90, "icon": "SiPostman" }
+        {
+          "name": "React.js",
+          "icon": "SiReact"
+        },
+        {
+          "name": "Vue.js",
+          "icon": "SiVuedotjs"
+        },
+        {
+          "name": "Next.js",
+          "icon": "SiNextdotjs"
+        },
+        {
+          "name": "Tailwind CSS",
+          "icon": "SiTailwindcss"
+        },
+        {
+          "name": "HTML",
+          "icon": "SiHtml5"
+        },
+        {
+          "name": "CSS",
+          "icon": "SiCss3"
+        }
       ]
     },
     {
-      "name": "Tools & DevOps",
+      "name": "Backend Development",
       "skills": [
-        { "name": "Git", "level": 92, "icon": "SiGit" },
-        { "name": "Docker", "level": 72, "icon": "SiDocker" },
-        { "name": "VS Code", "level": 95, "icon": "SiVisualstudiocode" },
-        { "name": "Vercel", "level": 88, "icon": "SiVercel" },
-        { "name": "Figma", "level": 70, "icon": "SiFigma" }
+        {
+          "name": "Node.js",
+          "icon": "SiNodedotjs"
+        },
+        {
+          "name": "Express.js",
+          "icon": "SiExpress"
+        },
+        {
+          "name": "Spring Boot",
+          "icon": "SiSpringboot"
+        },
+        {
+          "name": "REST APIs",
+          "icon": "FiLink"
+        }
+      ]
+    },
+    {
+      "name": "Mobile and Desktop",
+      "skills": [
+        {
+          "name": "React Native",
+          "icon": "SiReact"
+        },
+        {
+          "name": "Electron.js",
+          "icon": "SiElectron"
+        }
+      ]
+    },
+    {
+      "name": "AI and Machine Learning",
+      "skills": [
+        {
+          "name": "PyTorch",
+          "icon": "SiPytorch"
+        },
+        {
+          "name": "TensorFlow/Keras",
+          "icon": "SiTensorflow"
+        },
+        {
+          "name": "Random Forest",
+          "icon": "FiGitBranch"
+        },
+        {
+          "name": "OpenCV",
+          "icon": "SiOpencv"
+        },
+        {
+          "name": "Librosa",
+          "icon": "FiActivity"
+        },
+        {
+          "name": "Model Quantization",
+          "icon": "FiSliders"
+        }
+      ]
+    },
+    {
+      "name": "Databases",
+      "skills": [
+        {
+          "name": "MongoDB",
+          "icon": "SiMongodb"
+        },
+        {
+          "name": "MySQL",
+          "icon": "SiMysql"
+        },
+        {
+          "name": "PostgreSQL",
+          "icon": "SiPostgresql"
+        },
+        {
+          "name": "SQLite",
+          "icon": "SiSqlite"
+        }
+      ]
+    },
+    {
+      "name": "Developer Tools",
+      "skills": [
+        {
+          "name": "Git",
+          "icon": "SiGit"
+        },
+        {
+          "name": "GitHub",
+          "icon": "SiGithub"
+        },
+        {
+          "name": "Postman",
+          "icon": "SiPostman"
+        },
+        {
+          "name": "Bitbucket",
+          "icon": "SiBitbucket"
+        },
+        {
+          "name": "ClickUp",
+          "icon": "SiClickup"
+        }
+      ]
+    },
+    {
+      "name": "Research Technologies",
+      "note": "Used or explored in final-year research.",
+      "skills": [
+        {
+          "name": "C++",
+          "icon": "SiCplusplus"
+        },
+        {
+          "name": "MLIR/LLVM",
+          "icon": "SiLlvm"
+        },
+        {
+          "name": "Triton-CPU",
+          "icon": "FiCpu"
+        },
+        {
+          "name": "llama.cpp",
+          "icon": "FiTerminal"
+        }
       ]
     }
   ]

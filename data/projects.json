@@ -1,0 +1,177 @@
+{
+  "projects": [
+    {
+      "slug": "edge-llm-quantization",
+      "title": "Compiler-Directed Adaptive Quantization Framework for Edge LLMs",
+      "shortTitle": "Edge LLMs",
+      "category": "AI/ML · Systems Research",
+      "filters": [
+        "ai-ml",
+        "research"
+      ],
+      "shortDescription": "Final-year research into adaptive quantization for running large language models on resource-constrained edge CPUs.",
+      "description": "NeuroMinds is developing an adaptive quantization framework that dynamically selects weight, activation, and KV-cache precision for LLM inference on edge CPUs.",
+      "problem": "Edge CPUs have limited compute and memory. Fixed-precision inference limits how an LLM can respond to changes in available resources and how it balances inference efficiency with model quality.",
+      "approach": "The proposed compiler-assisted Inspector–Executor architecture combines offline quantization sensitivity analysis with specialized low-bit kernels. The team is investigating how runtime hardware monitoring can guide precision choices across weights, activations, and the KV cache.",
+      "startDate": "2026-01",
+      "status": "Ongoing",
+      "type": "Final-Year Research Project",
+      "team": "NeuroMinds",
+      "featured": true,
+      "order": 1,
+      "cover": "research",
+      "technologies": [
+        "Python",
+        "PyTorch",
+        "C++",
+        "MLIR/LLVM",
+        "Triton-CPU",
+        "llama.cpp"
+      ],
+      "highlights": [
+        "Design a compiler-assisted Inspector–Executor architecture.",
+        "Analyze model sensitivity to quantization offline.",
+        "Develop specialized low-bit execution kernels.",
+        "Investigate runtime hardware monitoring and adaptive precision selection.",
+        "Evaluate inference efficiency and model-quality trade-offs."
+      ]
+    },
+    {
+      "slug": "dialog-nba-nbo",
+      "title": "NBA/NBO Recommendation System for Dialog",
+      "shortTitle": "Next Best Offer",
+      "category": "Machine Learning · Industry Project",
+      "filters": [
+        "ai-ml"
+      ],
+      "shortDescription": "An ML-based telecom recommendation system for personalized customer actions and offers.",
+      "description": "The system brings together automated ETL pipelines and Random Forest models to predict personalized telecom customer actions and offers in real time.",
+      "problem": "Telecom teams need to select relevant actions and offers for individual customers from a range of available options.",
+      "approach": "Automated ETL pipelines prepare data for Random Forest models. The models predict Next Best Action and Next Best Offer recommendations.",
+      "startDate": "2025-12",
+      "endDate": "2026-05",
+      "type": "Industry Project",
+      "featured": true,
+      "order": 2,
+      "cover": "machine-learning",
+      "technologies": [
+        "Python",
+        "React.js",
+        "PostgreSQL",
+        "Random Forest"
+      ],
+      "highlights": [
+        "Automated ETL pipelines.",
+        "Next Best Action and Next Best Offer predictions.",
+        "Random Forest-based personalization for telecom customers."
+      ]
+    },
+    {
+      "slug": "vendos",
+      "title": "VendOS – ERP and POS System",
+      "shortTitle": "VendOS",
+      "category": "Full-Stack · Enterprise Software",
+      "filters": [
+        "software"
+      ],
+      "visibility": "private",
+      "shortDescription": "An integrated ERP and POS system for billing, inventory, reporting, and business operations.",
+      "description": "VendOS brings together point-of-sale transactions and back-office processes, including inventory management, reporting, and HRM workflows.",
+      "problem": "Retail operations need billing and point-of-sale hardware to work alongside inventory, reporting, and HR processes.",
+      "approach": "A full-stack web application brings billing and operational workflows into one system, with React.js for the frontend and Node.js and Prisma for backend and data access.",
+      "startDate": "2025-03",
+      "endDate": "2026-08",
+      "type": "Private Client Project",
+      "featured": true,
+      "order": 3,
+      "cover": "software",
+      "technologies": [
+        "React.js",
+        "Tailwind CSS",
+        "Node.js",
+        "Prisma",
+        "SQLite",
+        "PostgreSQL",
+        "Nodemailer"
+      ],
+      "highlights": [
+        "Billing and point-of-sale functionality.",
+        "Inventory management.",
+        "Business reporting.",
+        "HRM workflows.",
+        "POS hardware integration."
+      ]
+    },
+    {
+      "slug": "harmoniq",
+      "title": "Harmoniq – AI-Driven Music Recommendation and Streaming",
+      "shortTitle": "Harmoniq",
+      "category": "AI/ML · Full-Stack",
+      "filters": [
+        "ai-ml",
+        "software"
+      ],
+      "shortDescription": "A music streaming platform with personalized recommendations and genre and mood classification.",
+      "description": "Harmoniq combines music streaming and smart playlists with cosine-similarity recommendations and deep learning-based genre and mood classification.",
+      "problem": "Listeners need a way to discover relevant music and organize tracks by their listening preferences.",
+      "approach": "The system uses cosine similarity for music recommendations and deep learning to classify tracks by genre and mood. The application includes REST APIs, JWT authentication, and an admin dashboard.",
+      "startDate": "2025-08",
+      "endDate": "2025-10",
+      "featured": false,
+      "order": 4,
+      "cover": "music",
+      "technologies": [
+        "Vue.js",
+        "Node.js",
+        "Express.js",
+        "TensorFlow/Keras",
+        "Librosa",
+        "PostgreSQL"
+      ],
+      "highlights": [
+        "Personalized music recommendations.",
+        "Deep learning-based genre and mood classification.",
+        "Smart playlists.",
+        "RESTful APIs.",
+        "JWT authentication.",
+        "Admin dashboard."
+      ],
+      "visibility": "public",
+      "githubUrl": "https://github.com/sdmdg/Harmoniq"
+    },
+    {
+      "slug": "smart-home-access-control",
+      "title": "Access Control and Surveillance System for Smart Home Automation",
+      "shortTitle": "Smart Home Access",
+      "category": "IoT · Computer Vision",
+      "filters": [
+        "iot"
+      ],
+      "shortDescription": "A smart-home security subsystem combining facial recognition, PIN authentication, and remote monitoring.",
+      "description": "The subsystem uses a Raspberry Pi to support automated door access, remote monitoring, and intruder detection.",
+      "problem": "A smart-home access system needs to authenticate entry and make access events visible remotely.",
+      "approach": "The system combines real-time facial recognition using OpenCV with PIN authentication and automated door access control. MQTT supports remote monitoring.",
+      "startDate": "2025-03",
+      "endDate": "2025-05",
+      "featured": false,
+      "order": 5,
+      "cover": "iot",
+      "technologies": [
+        "Python",
+        "OpenCV",
+        "SQLite",
+        "MQTT",
+        "Raspberry Pi"
+      ],
+      "highlights": [
+        "Real-time facial recognition.",
+        "PIN authentication.",
+        "Automated door access control.",
+        "MQTT-based remote monitoring.",
+        "Intruder detection."
+      ],
+      "visibility": "public",
+      "githubUrl": "https://github.com/Smart-Home-Automation-System-Project/Secure-Access-Surveillance-System"
+    }
+  ]
+}

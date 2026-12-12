@@ -1,0 +1,52 @@
+{
+  "qualifications": [
+    {
+      "institution": "University of Moratuwa",
+      "qualification": "BSc (Hons) in Computer Science and Engineering",
+      "period": "2023 – Present",
+      "details": [
+        "CGPA 3.53"
+      ]
+    },
+    {
+      "institution": "Southlands College, Galle",
+      "period": "2012 – 2021",
+      "details": [
+        "G.C.E. Advanced Level 2021 · 3 A grades",
+        "G.C.E. Ordinary Level 2018 · 9 A grades"
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Next.js: Creating and Hosting a Full-Stack Site",
+      "issuer": "LinkedIn",
+      "url": "https://www.linkedin.com/learning/certificates/7e4d2dc086fb7f55925be81f24ed1e6bb872967a4eff1f073a0bcbea858996af"
+    },
+    {
+      "title": "OpenAI API: Introduction",
+      "issuer": "LinkedIn",
+      "url": "https://www.linkedin.com/learning/certificates/955a7379e20e32c6701df8fa092b2fdea0f7f7e205658b01d587e1e10e76c110"
+    },
+    {
+      "title": "OpenAI API: Working with Files",
+      "issuer": "LinkedIn",
+      "url": "https://www.linkedin.com/learning/certificates/e20d4eef34e770c7267fe56fa0d9d1c8032998098966d25505a83fee3ed789df"
+    },
+    {
+      "title": "OpenAI API: Embeddings",
+      "issuer": "LinkedIn",
+      "url": "https://www.linkedin.com/learning/certificates/3424554381ca321fc5d64b2facd4f179d6c2c5fc59bc3527694d36bee3354e1f"
+    }
+  ],
+  "achievements": [
+    "HackElite 1.0 2024 · Phase 2 Qualifier"
+  ],
+  "activities": [
+    "Member · Leo Club",
+    "Member · IEEE IAS Chapter, University of Moratuwa",
+    "Member · School Table Tennis Team",
+    "Member · School Science Society",
+    "Member · Astronomy Club"
+  ]
+}

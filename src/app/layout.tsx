@@ -1,41 +1,32 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
-  title: "Developer Portfolio",
-  description: "A premium developer portfolio & blog — built with Next.js",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://dev-portfolio-cms.vercel.app"),
+  title: { default: "Pawani Gamage | Engineering Portfolio", template: "%s | Pawani Gamage" },
+  description: "Pawani Gamage, a final-year Computer Science and Engineering undergraduate at the University of Moratuwa. Explore her software engineering experience, machine learning projects, and systems research.",
+  openGraph: {
+    type: "website",
+    siteName: "Pawani Gamage",
+    locale: "en_LK",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+const initializeTheme = `try {
+  const saved = localStorage.getItem("theme");
+  const dark = saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.classList.toggle("dark", dark);
+  document.documentElement.classList.toggle("light", !dark);
+} catch {}`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <ThemeProvider>
-          <Navbar />
-          <main className="min-h-screen pt-16">{children}</main>
-          <Footer />
-        </ThemeProvider>
-      </body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initializeTheme }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

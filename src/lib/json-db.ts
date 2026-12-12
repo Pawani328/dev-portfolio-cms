@@ -1,32 +1,43 @@
-import fs from "fs";
-import path from "path";
+import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+import path from "node:path";
+import type { ContentFiles } from "./portfolio";
 
-/**
- * Get the path to a JSON data file.
- * In production (Vercel), we read from the bundled data directory.
- */
-function getDataPath(fileName: string): string {
-  return path.join(process.cwd(), "data", fileName);
+const contentFiles = new Set<string>([
+  "site.json",
+  "about.json",
+  "skills.json",
+  "experience.json",
+  "education.json",
+  "projects.json",
+  "blog.json",
+]);
+
+export function isContentFile(fileName: string): fileName is keyof ContentFiles {
+  return contentFiles.has(fileName);
 }
 
-/**
- * Read and parse a JSON file from the /data directory.
- */
-export function readJson<T = unknown>(fileName: string): T {
-  const filePath = getDataPath(fileName);
-  const raw = fs.readFileSync(filePath, "utf-8");
-  return JSON.parse(raw) as T;
+export function isReadOnlyContent() {
+  return process.env.VERCEL === "1";
 }
 
-/**
- * Write data to a JSON file in the /data directory.
- * Creates the file if it doesn't exist.
- */
-export function writeJson<T = unknown>(fileName: string, data: T): void {
-  const filePath = getDataPath(fileName);
-  const dir = path.dirname(filePath);
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
+export function readJson<File extends keyof ContentFiles>(fileName: File): ContentFiles[File] {
+  const filePath = path.join(process.cwd(), "data", fileName);
+  return JSON.parse(readFileSync(filePath, "utf-8")) as ContentFiles[File];
+}
+
+export function writeJson(fileName: keyof ContentFiles, data: unknown) {
+  const filePath = path.join(process.cwd(), "data", fileName);
+  const temporary = `${filePath}.${randomUUID()}.tmp`;
+  try {
+    writeFileSync(temporary, JSON.stringify(data, null, 2) + "\n", { encoding: "utf-8", flag: "wx" });
+    renameSync(temporary, filePath);
+  } finally {
+    rmSync(temporary, { force: true });
   }
-  fs.writeFileSync(filePath, JSON.stringify(data, null, 2), "utf-8");
+}
+
+export function publicFile(value?: string) {
+  if (!value || !/^\/(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.[a-z0-9]+$/i.test(value)) return undefined;
+  return existsSync(path.join(process.cwd(), "public", value.slice(1))) ? value : undefined;
 }

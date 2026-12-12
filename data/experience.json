@@ -1,0 +1,32 @@
+{
+  "roles": [
+    {
+      "title": "Software Engineer Intern",
+      "organization": "SenzMate IoT Intelligence",
+      "startDate": "2025-11",
+      "endDate": "2026-05",
+      "type": "Industry experience",
+      "responsibilities": [
+        "Developed responsive React.js dashboards and monitoring interfaces.",
+        "Built RESTful backend services using Spring Boot.",
+        "Developed cross-platform mobile applications using React Native.",
+        "Collaborated with senior engineers on Agile feature delivery."
+      ],
+      "technologies": [
+        "React.js",
+        "Spring Boot",
+        "React Native",
+        "REST APIs"
+      ]
+    },
+    {
+      "title": "Teaching Assistant",
+      "organization": "University of Moratuwa",
+      "department": "Department of Computer Science and Engineering",
+      "startDate": "2026-07",
+      "endDate": "2026-11",
+      "type": "Academic teaching",
+      "module": "CS2053 – Computer Architecture"
+    }
+  ]
+}

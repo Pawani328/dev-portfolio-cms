@@ -1,12 +1,13 @@
 {
-  "name": "Pawani Hasara",
-  "title": "Full-Stack Developer | Software Engineer",
-  "hero": "I build beautiful, performant web applications with modern technologies. Passionate about clean code, great UX, and making the web a better place.",
-  "email": "hasaragamage328@gmail.com",
-  "resumePath": "https://drive.google.com/file/d/16HdkVBALOkBCI_D-vtYVU9CZwbEI-fqU/view?usp=sharing",
+  "name": "Pawani Gamage",
+  "title": "Computer Science & Engineering Undergraduate",
+  "headline": "Building Software. Exploring Intelligent Systems.",
+  "hero": "Final-year Computer Science and Engineering undergraduate at the University of Moratuwa with six months of industry experience in software engineering and a strong interest in artificial intelligence, machine learning, and research-driven development.",
+  "availability": "Open to Graduate Engineering Opportunities",
+  "email": "pawanih.22@cse.mrt.ac.lk",
   "github": "https://github.com/Pawani328",
   "linkedin": "https://www.linkedin.com/in/pawani-gamage-58355b305/",
-  "facebook": "https://facebook.com/pawani.gamage.16",
-  "twitter": "https://www.instagram.com/hasi_328?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
-  "featuredProjects": []
+  "location": "Sri Lanka",
+  "resumePath": "/resume.pdf",
+  "portraitPath": "/profile.png"
 }

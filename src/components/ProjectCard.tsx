@@ -1,122 +1,81 @@
-"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { FiArrowRight, FiArrowUpRight, FiGithub } from "react-icons/fi";
+import { publicFile } from "@/lib/json-db";
+import { externalUrl, type PortfolioProject } from "@/lib/portfolio";
+import { Tags } from "./PortfolioSections";
 
-import { motion } from "framer-motion";
-import { FiStar, FiExternalLink, FiGithub } from "react-icons/fi";
+const coverLabels = {
+  research: "Adaptive quantization",
+  "machine-learning": "Telecom recommendations",
+  software: "ERP & point of sale",
+  music: "Music streaming & discovery",
+  iot: "Access control & monitoring",
+};
 
-interface ProjectCardProps {
-  name: string;
-  description: string;
-  url: string;
-  homepage: string | null;
-  stars: number;
-  language: string;
-  topics: string[];
-  featured?: boolean;
+export function ProjectCover({ project, wide = false }: { project: PortfolioProject; wide?: boolean }) {
+  const src = publicFile(project.image?.src);
+  return (
+    <div className={`project-cover cover-${project.cover ?? "software"}`}>
+      {src && project.image ? (
+        <Image src={src} alt={project.image.alt} fill sizes={wide ? "(max-width: 700px) 100vw, 540px" : "(max-width: 700px) 100vw, 370px"} />
+      ) : (
+        <div className="cover-type" aria-hidden="true">
+          {project.cover && <span>{coverLabels[project.cover]}</span>}
+          <strong>{project.shortTitle || project.title}</strong>
+        </div>
+      )}
+    </div>
+  );
 }
 
-export default function ProjectCard({
-  name,
-  description,
-  url,
-  homepage,
-  stars,
-  language,
-  topics,
-  featured,
-}: ProjectCardProps) {
-  // Language color mapping
-  const languageColors: Record<string, string> = {
-    TypeScript: "bg-blue-500",
-    JavaScript: "bg-yellow-400",
-    Python: "bg-green-500",
-    Rust: "bg-orange-500",
-    Go: "bg-cyan-500",
-    HTML: "bg-red-500",
-    CSS: "bg-purple-500",
-    Java: "bg-red-600",
-    Unknown: "bg-neutral-400",
-  };
+export function ProjectLinks({ project }: { project: PortfolioProject }) {
+  if (project.visibility === "private") return null;
+  const github = externalUrl(project.githubUrl, "github.com");
+  const demo = externalUrl(project.demoUrl);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.3 }}
-      className={`relative group rounded-2xl border p-6 transition-all duration-300 ${
-        featured
-          ? "border-neutral-900 dark:border-white bg-neutral-50 dark:bg-neutral-900"
-          : "border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-neutral-600"
-      }`}
-    >
-      {featured && (
-        <span className="absolute -top-3 left-4 px-3 py-1 text-xs font-medium bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 rounded-full">
-          Featured
-        </span>
-      )}
+    <>
+      {github && <a href={github} className="text-link" aria-label={`GitHub repository for ${project.title}`}><FiGithub aria-hidden="true" /> GitHub</a>}
+      {demo && <a href={demo} className="text-link" aria-label={`Live demo for ${project.title}`}>Live demo <FiArrowUpRight aria-hidden="true" /></a>}
+    </>
+  );
+}
 
-      <div className="flex items-start justify-between mb-3">
-        <h3 className="text-lg font-semibold text-neutral-900 dark:text-white group-hover:text-neutral-600 dark:group-hover:text-neutral-300 transition-colors">
-          {name}
-        </h3>
-        <div className="flex items-center gap-2">
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors"
-            aria-label="GitHub repo"
-          >
-            <FiGithub className="w-5 h-5" />
-          </a>
-          {homepage && (
-            <a
-              href={homepage}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors"
-              aria-label="Live demo"
-            >
-              <FiExternalLink className="w-5 h-5" />
-            </a>
-          )}
+export function ProjectStatus({ project }: { project: PortfolioProject }) {
+  const privateLabel = project.type === "Private Client Project" ? "Private client project" : "Private project";
+  return (
+    <>
+      {project.visibility === "private" && <span className="project-status">{privateLabel}</span>}
+      {project.status && <span className="project-status">{project.status}</span>}
+    </>
+  );
+}
+
+export default function ProjectCard({ project, flagship = false, standalone = false }: {
+  project: PortfolioProject;
+  flagship?: boolean;
+  standalone?: boolean;
+}) {
+  const Heading = standalone ? "h2" : "h3";
+  return (
+    <article className={`project-card${flagship ? " project-flagship" : ""}`}>
+      <ProjectCover project={project} wide={flagship} />
+      <div className="project-body">
+        <div className="project-meta">
+          <p className="eyebrow">{project.category}</p>
+          <ProjectStatus project={project} />
+        </div>
+        <Heading>{project.title}</Heading>
+        <p className="project-description">{project.shortDescription}</p>
+        <Tags items={project.technologies} />
+        <div className="project-actions">
+          <Link href={`/projects/${project.slug}`} className="text-link" aria-label={`View project: ${project.title}`}>
+            View project <FiArrowRight aria-hidden="true" />
+          </Link>
+          <ProjectLinks project={project} />
         </div>
       </div>
-
-      <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-4 line-clamp-2">
-        {description}
-      </p>
-
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <span className="flex items-center gap-1.5 text-sm text-neutral-500 dark:text-neutral-400">
-            <span
-              className={`w-3 h-3 rounded-full ${
-                languageColors[language] || languageColors.Unknown
-              }`}
-            />
-            {language}
-          </span>
-          <span className="flex items-center gap-1 text-sm text-neutral-500 dark:text-neutral-400">
-            <FiStar className="w-4 h-4" />
-            {stars}
-          </span>
-        </div>
-      </div>
-
-      {topics.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 mt-4">
-          {topics.slice(0, 4).map((topic) => (
-            <span
-              key={topic}
-              className="px-2 py-0.5 text-xs rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400"
-            >
-              {topic}
-            </span>
-          ))}
-        </div>
-      )}
-    </motion.div>
+    </article>
   );
 }

@@ -1,17 +1,11 @@
 import { NextResponse } from "next/server";
 import { fetchGitHubProjects } from "@/lib/github";
 
-/**
- * GET /api/github
- * Returns GitHub repos for the configured username.
- */
 export async function GET() {
-  const username = process.env.GITHUB_USERNAME || "octocat";
-
+  const username = process.env.GITHUB_USERNAME || "Pawani328";
   try {
-    const projects = await fetchGitHubProjects(username);
-    return NextResponse.json({ projects });
+    return NextResponse.json(await fetchGitHubProjects(username));
   } catch {
-    return NextResponse.json({ projects: [] }, { status: 500 });
+    return NextResponse.json({ error: "GitHub is unavailable.", projects: [] }, { status: 503 });
   }
 }
